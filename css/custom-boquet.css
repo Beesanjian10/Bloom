@@ -1,0 +1,472 @@
+/* Top Header & Progress Bar */
+.quiz-header {
+  margin-bottom: 35px;
+}
+
+.step-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.step-badge {
+  background-color: #ffd9e3;
+  color: #701240;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.step-subtitle {
+  font-size: 13px;
+  color: #544247;
+}
+
+.page-title {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: #1e1b1c;
+  margin-bottom: 8px;
+}
+
+.page-desc {
+  font-size: 17px;
+  color: #544247;
+  max-width: 650px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #efe6e7;
+  border-radius: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 25%;
+  height: 100%;
+  background-color: #701240;
+  border-radius: 10px;
+}
+
+/* Main Quiz Container */
+.quiz-container {
+  background-color: #fff8f8;
+  border: 1px solid #e9d5db;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 4px 20px rgba(142, 44, 87, 0.05);
+}
+
+.quiz-step {
+  margin-bottom: 45px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #efe6e7;
+}
+
+.quiz-step:last-of-type {
+  border-bottom: none;
+  padding-bottom: 10px;
+}
+
+.step-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #1e1b1c;
+  margin-bottom: 22px;
+}
+
+/* Hide default radio & checkbox inputs */
+.choice-card input,
+.flower-card input,
+.palette-card input {
+  display: none;
+}
+
+/* Step 1 & Step 4 Cards */
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.vessel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.choice-card {
+  cursor: pointer;
+  display: block;
+}
+
+.card-inner {
+  background-color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(142, 44, 87, 0.06);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.choice-card:hover .card-inner {
+  transform: translateY(-4px);
+  border-color: #dac0c6;
+  box-shadow: 0 10px 22px rgba(142, 44, 87, 0.12);
+}
+
+.choice-card input:checked + .card-inner {
+  border-color: #701240;
+}
+
+.card-img {
+  height: 190px;
+  width: 100%;
+  background-color: #f4eced;
+  overflow: hidden;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-text {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-text h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #1e1b1c;
+  margin-bottom: 6px;
+}
+
+.card-text p {
+  font-size: 13px;
+  color: #544247;
+  line-height: 1.5;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.select-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #701240;
+}
+
+.check-icon {
+  font-size: 20px;
+  color: #701240;
+  opacity: 0;
+  font-variation-settings: "FILL" 1;
+}
+
+.choice-card input:checked + .card-inner .check-icon {
+  opacity: 1;
+}
+
+/* Step 2: Flower Varieties Grid */
+.flower-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.flower-card {
+  cursor: pointer;
+  display: block;
+}
+
+.flower-inner {
+  background-color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(142, 44, 87, 0.06);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.flower-card:hover .flower-inner {
+  transform: translateY(-3px);
+  border-color: #dac0c6;
+}
+
+.flower-card input:checked + .flower-inner {
+  border-color: #701240;
+}
+
+.flower-img {
+  position: relative;
+  height: 145px;
+  background-color: #f4eced;
+}
+
+.flower-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flower-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #701240;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.flower-check .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.flower-card input:checked + .flower-inner .flower-check {
+  opacity: 1;
+}
+
+.flower-text {
+  padding: 12px 10px;
+}
+
+.flower-text h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e1b1c;
+}
+
+.flower-text p {
+  font-size: 12px;
+  color: #544247;
+  margin-top: 2px;
+}
+
+/* Step 3: Color Palette Grid */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.palette-card {
+  cursor: pointer;
+  display: block;
+}
+
+.palette-inner {
+  background-color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 20px 14px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(142, 44, 87, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.palette-card:hover .palette-inner {
+  transform: translateY(-3px);
+  border-color: #dac0c6;
+}
+
+.palette-card input:checked + .palette-inner {
+  border-color: #701240;
+}
+
+.swatch {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.swatch-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.swatch-blush { background-color: #f7d6e0; }
+.dot-blush { background-color: #fff0f3; }
+
+.swatch-berry { background-color: #8e2c57; }
+.dot-berry { background-color: #52102f; }
+
+.swatch-sunshine { background-color: #fce4b8; }
+.dot-sunshine { background-color: #ffc87c; }
+
+.swatch-sage { background-color: #d2e9c8; }
+.dot-sage { background-color: #a8bfa0; }
+
+.swatch-noir { background-color: #332f30; }
+.dot-noir { background-color: #701240; }
+
+.palette-inner h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e1b1c;
+  margin-bottom: 6px;
+}
+
+.palette-inner p {
+  font-size: 12px;
+  color: #544247;
+  line-height: 1.4;
+}
+
+/* Bottom Summary & Submit Bar */
+.summary-bar {
+  background-color: #faf1f2;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.note-box {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-box label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #701240;
+}
+
+.note-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dac0c6;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #1e1b1c;
+}
+
+.submit-area {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.estimated-price {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.estimated-price span {
+  font-size: 12px;
+  color: #544247;
+}
+
+.estimated-price strong {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  color: #701240;
+}
+
+.submit-btn {
+  background-color: #701240;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(142, 44, 87, 0.25);
+}
+
+.submit-btn:hover {
+  background-color: #8e2c57;
+}
+
+/* Responsive Design */
+@media (max-width: 1050px) {
+  .occasion-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flower-grid,
+  .palette-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .quiz-container {
+    padding: 20px;
+  }
+
+  .vessel-grid,
+  .flower-grid,
+  .palette-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .occasion-grid,
+  .vessel-grid,
+  .flower-grid,
+  .palette-grid {
+    grid-template-columns: 1fr;
+  }
+}

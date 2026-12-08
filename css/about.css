@@ -1,0 +1,57 @@
+.about_hero span{
+    background-color:#F7D6E0 ;
+    color: #8E2C57;
+}
+.philosophy_label{
+    color: #8E2C57;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.philosophy_image{
+    min-height: 400px;
+    background-color:#F7D6E0 ;
+    border-radius: 16px;
+}
+.value_card{
+    background-color: #F7D6E0;
+}
+.value_card h3{
+    color: #8E2C57;
+    font-weight: 600;
+}
+.value_card p{
+    line-height: 1.6;
+}
+.team_member{
+    border: 1px solid #F7D6E0;
+    border-radius: 12px;
+}
+.team_member h3{
+    color: #8E2C57;
+}
+.team_member p{
+    font-size: 14px;
+}
+.review_card{
+    background-color: white;
+    border: 1px solid #F7D6E0;
+}
+.stars{
+    color: #D4A373;
+    font-size: 22px;
+}
+.review_card h3{
+    color: #8E2C57;
+}
+.shop_section{
+    background-color: #F7D6E0;
+}
+.shop_button{
+    background-color: #8E2C57;
+    color: white;
+    transition:background-color 0.3s ;
+}
+.shop_button:hover{
+    background-color: #6D2042;
+}
