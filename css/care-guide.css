@@ -1,0 +1,21 @@
+.care_section{
+    color: #2D1520;
+}
+.care_section p{
+    font-size: 18px;
+}
+.care_card{
+background-color: white;
+border: 1px solid #F7D6E0;
+transition: 0.3s;
+}
+.care_card h3{
+color: #8E2C57;
+font-size: 600;
+}
+.care_card p{
+line-height: 1.6;
+}
+.care_card:hover{
+transform: translateY(-5px);
+}

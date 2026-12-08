@@ -50,7 +50,7 @@
 .shop_button{
     background-color: #8E2C57;
     color: white;
-    transition:background-color .03s ;
+    transition:background-color 0.3s ;
 }
 .shop_button:hover{
     background-color: #6D2042;
