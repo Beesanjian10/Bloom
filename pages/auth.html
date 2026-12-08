@@ -24,6 +24,60 @@
   <div id="navbar"></div>
 
   <!-- Main Page Content -->
+  <main class="flex flex-col md:flex-row gap-8 items-center max-w-7xl mx-auto w-full px-6 py-12">
+  
+<div class="mt-8">
+      <!--img Auth Form Content -->
+    </div>
+    <div class="flex flex-col gap-4 w-full max-w-md bg-bloom-cream p-8 rounded-2xl shadow-lg md:w-1/2">
+       <h1 class=" font-serif text-3xl text-bloom-heading text-center">Welcome to Bloom</h1>
+      <h2 class="font-serif text-2xl text-bloom-heading text-center mb-4">Login/Sign Up</h2>
+      <p class=" font-serif text-bloom-body text-center ">
+        Please login to your account.
+      </p>
+      <div class="flex justify-center gap-4 mb-4">
+      <button id="loginButton" class="bg-bloom-primary text-white px-4 py-2 rounded-lg hover:bg-bloom-primary-dark">
+        Login
+      </button>
+      <button id="signupButton" class="bg-bloom-secondary text-white px-4 py-2 rounded-lg hover:bg-bloom-secondary-dark ">
+        Sign Up
+      </button>
+      </div>
+      <form class=" form1 login-form hidden space-y-4">
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="email">Email:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="email" id="email" placeholder="Email" required />
+        </div>
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="password">Password:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="password" id="password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="bg-bloom-primary text-white px-4 py-2 rounded hover:bg-bloom-primary-dark">
+          Login
+        </button>
+      </form>
+      <form class="form2 signup-form hidden space-y-4">
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="signup-email">Email:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="email" id="signup-email" placeholder="Email" required />
+        </div>
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="signup-username">Username:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="text" id="signup-username" placeholder="Username" required />
+        </div>
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="signup-password">Password:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="password" id="signup-password" placeholder="Password" required />
+        </div>
+        <div class="flex items-center gap-3">
+          <label  class="w-36"for="confirm-password">Confirm Password:</label>
+          <input class="border border-bloom-border rounded px-3 py-2 w-full" type="password" id="confirm-password" placeholder="Confirm Password" required />
+        </div>
+        <button type="submit" class="bg-bloom-primary text-white px-4 py-2 rounded hover:bg-bloom-primary-dark">
+          Create Account
+        </button>
+      </form>
+    </div>
   <main class="grow max-w-7xl mx-auto w-full px-6 py-12">
     <h1 class="font-serif text-3xl text-bloom-heading">Page Title</h1>
   </main>
