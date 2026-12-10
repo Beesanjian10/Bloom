@@ -19,3 +19,11 @@ line-height: 1.6;
 .care_card:hover{
 transform: translateY(-5px);
 }
+.search_input{
+    background-color: white;
+    border: 1px solid #F7D6E0;
+    outline: none;
+}
+.search_input:focus{
+    border-color: #8E2C57;
+}
