@@ -65,101 +65,99 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Base Document & Reset Resets
+   3. Base Document, Reset & Element Defaults (Layered so Tailwind works)
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: var(--bloom-font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--bloom-text-body);
-  background-color: var(--bloom-bg-cream);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    font-family: var(--bloom-font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--bloom-text-body);
+    background-color: var(--bloom-bg-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .bloom-heading {
+    font-family: var(--bloom-font-heading);
+    color: var(--bloom-text-heading);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  h1, .bloom-h1 {
+    font-size: 2.75rem;     /* 44px */
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  h2, .bloom-h2 {
+    font-size: 2.125rem;    /* 34px */
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  h3, .bloom-h3 {
+    font-size: 1.5rem;      /* 24px */
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  h4, .bloom-h4 {
+    font-size: 1.25rem;     /* 20px */
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  h5, .bloom-h5 {
+    font-size: 1.125rem;    /* 18px */
+    font-weight: 600;
+  }
+
+  h6, .bloom-h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--bloom-primary);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+  }
+
+  a:hover {
+    color: var(--bloom-primary-hover);
+  }
 }
 
 /* --------------------------------------------------------------------------
-   4. Heading Typography Styles (Playfair Display)
+   4. Reusable Component Helper Classes
    -------------------------------------------------------------------------- */
-h1, h2, h3, h4, h5, h6,
-.bloom-heading {
-  font-family: var(--bloom-font-heading);
-  color: var(--bloom-text-heading);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-h1, .bloom-h1 {
-  font-size: 2.75rem;     /* 44px */
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
-}
-
-h2, .bloom-h2 {
-  font-size: 2.125rem;    /* 34px */
-  font-weight: 500;
-  margin-bottom: 1rem;
-}
-
-h3, .bloom-h3 {
-  font-size: 1.5rem;      /* 24px */
-  font-weight: 500;
-  margin-bottom: 0.75rem;
-}
-
-h4, .bloom-h4 {
-  font-size: 1.25rem;     /* 20px */
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-h5, .bloom-h5 {
-  font-size: 1.125rem;    /* 18px */
-  font-weight: 600;
-}
-
-h6, .bloom-h6 {
-  font-size: 1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* --------------------------------------------------------------------------
-   5. Interactive & Typography Helper Styles
-   -------------------------------------------------------------------------- */
-p {
-  margin-bottom: 1rem;
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-a {
-  color: var(--bloom-primary);
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
-}
-
-a:hover {
-  color: var(--bloom-primary-hover);
-}
-
-/* Primary Button Helper */
 .bloom-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -189,7 +187,6 @@ a:hover {
   transform: translateY(0);
 }
 
-/* Card Container Helper */
 .bloom-card {
   background-color: var(--bloom-surface);
   border-radius: var(--bloom-radius-lg);
