@@ -1,12 +1,36 @@
 import "../css/global.css";
 import "../css/contact.css";
+import { useState } from "react";
 
 
 export default function Contact() {
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const subject = formData.get("subject");
+    const userMessage = formData.get("message");
+
+    console.log({
+      name,
+      email,
+      subject,
+      message: userMessage,
+    });
+
+    setMessage("Thank you! Your message has been received.");
+
+    e.target.reset();
+  }
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-bloom-cream text-bloom-body font-sans antialiased selection:bg-bloom-secondary-soft selection:text-bloom-primary">
-      {/* Shared Navbar (Injected by main.js) */}
-      <div id="navbar"></div>
+
 
       {/* Main Page Content */}
       <main className="flex-grow max-w-7xl mx-auto w-full px-6 py-12">
@@ -30,7 +54,7 @@ export default function Contact() {
               back to you soon.
             </p>
 
-            <form className="mt-8 space-y-5">
+            <form className="mt-8 space-y-5" onSubmit={handleSubmit} >
               {/* Full Name */}
               <div>
                 <label
@@ -42,6 +66,7 @@ export default function Contact() {
 
                 <input
                   type="text"
+                  name="name"
                   id="name"
                   placeholder="Enter your full name"
                   required
@@ -60,6 +85,7 @@ export default function Contact() {
 
                 <input
                   type="email"
+                  name="email"
                   id="email"
                   placeholder="Enter your email"
                   required
@@ -78,6 +104,7 @@ export default function Contact() {
 
                 <input
                   type="text"
+                  name="subject"
                   id="subject"
                   placeholder="What is this about?"
                   required
@@ -95,6 +122,7 @@ export default function Contact() {
                 </label>
 
                 <textarea
+                  name="message"
                   id="message"
                   rows="5"
                   placeholder="Write your message here..."
@@ -110,6 +138,11 @@ export default function Contact() {
               >
                 Send Message →
               </button>
+              {message && (
+                <p className="text-center text-sm text-green-700">
+                  {message}
+                </p>
+              )}
             </form>
           </section>
 
@@ -344,12 +377,7 @@ export default function Contact() {
         </div>
       </main>
 
-      <main className="grow max-w-7xl mx-auto w-full px-6 py-12">
-        <h1 className="font-serif text-3xl text-bloom-heading">Page Title</h1>
-      </main>
 
-      {/* Shared Footer (Injected by main.js) */}
-      <div id="footer"></div>
     </div>
   );
 }

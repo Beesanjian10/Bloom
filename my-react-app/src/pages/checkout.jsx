@@ -1,11 +1,59 @@
 import "../css/global.css";
 import "../css/checkout.css";
+import { useState } from "react";
 
 export default function Checkout() {
+  const [orderCompleted, setOrderCompleted] = useState(false);
+
+  const [deliveryInfo, setDeliveryInfo] = useState({
+    fullName: "",
+    phoneNumber: "",
+    address: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    instructions: "",
+  });
+
+  const [deliveryDate, setDeliveryDate] = useState("");
+  const [deliveryTime, setDeliveryTime] = useState("");
+  function handleDeliveryChange(e) {
+    const { name, value } = e.target;
+
+    setDeliveryInfo((prevInfo) => ({
+      ...prevInfo,
+      [name]: value,
+    }));
+  }
+  function handleCompletePurchase(e) {
+    e.preventDefault();
+
+    // Check delivery information
+    const isDeliveryInfoComplete =
+      deliveryInfo.fullName.trim() !== "" &&
+      deliveryInfo.phoneNumber.trim() !== "" &&
+      deliveryInfo.address.trim() !== "" &&
+      deliveryInfo.city.trim() !== "" &&
+      deliveryInfo.state.trim() !== "" &&
+      deliveryInfo.zipCode.trim() !== "";
+    if (!isDeliveryInfoComplete) {
+      alert("Please complete all delivery information.");
+      return;
+    }
+
+    if (!deliveryDate || !deliveryTime) {
+      alert("Please select a delivery date and time.");
+      return;
+    }
+
+    // Complete the demo order
+    setOrderCompleted(true);
+
+    window.scrollTo(0, 0);
+  }
   return (
     <div className="min-h-screen flex flex-col justify-between bg-bloom-cream text-bloom-body font-sans antialiased selection:bg-bloom-secondary-soft selection:text-bloom-primary">
-      {/* Shared Navbar (Injected by main.js) */}
-      <div id="navbar"></div>
+
 
       {/* Main Page Content */}
       <main className="flex-grow max-w-7xl mx-auto w-full px-6 py-12">
@@ -59,6 +107,9 @@ export default function Checkout() {
 
                   <input
                     type="text"
+                    name="fullName"
+                    value={deliveryInfo.fullName}
+                    onChange={handleDeliveryChange}
                     id="fullName"
                     placeholder="Your Name"
                     required
@@ -76,6 +127,9 @@ export default function Checkout() {
 
                   <input
                     type="tel"
+                    name="phoneNumber"
+                    value={deliveryInfo.phoneNumber}
+                    onChange={handleDeliveryChange}
                     id="phoneNumber"
                     placeholder="(123) 456-7890"
                     required
@@ -93,6 +147,9 @@ export default function Checkout() {
 
                   <input
                     type="text"
+                    name="address"
+                    value={deliveryInfo.address}
+                    onChange={handleDeliveryChange}
                     id="address"
                     placeholder="123 Bloom Street"
                     required
@@ -110,6 +167,9 @@ export default function Checkout() {
 
                   <input
                     type="text"
+                    name="city"
+                    value={deliveryInfo.city}
+                    onChange={handleDeliveryChange}
                     id="city"
                     placeholder="Floral City"
                     required
@@ -127,6 +187,9 @@ export default function Checkout() {
                   </label>
                   <input
                     type="text"
+                    name="state"
+                    value={deliveryInfo.state}
+                    onChange={handleDeliveryChange}
                     id="state"
                     placeholder="FL"
                     required
@@ -144,6 +207,9 @@ export default function Checkout() {
 
                   <input
                     type="text"
+                    name="zipCode"
+                    value={deliveryInfo.zipCode}
+                    onChange={handleDeliveryChange}
                     id="zipCode"
                     placeholder="12345"
                     required
@@ -182,6 +248,10 @@ export default function Checkout() {
 
                   <input
                     type="date"
+                    name="deliveryDate"
+                    value={deliveryDate}
+                    onChange={(e) => setDeliveryDate(e.target.value)}
+                    min={new Date().toISOString().split("T")[0]}
                     id="deliveryDate"
                     required
                     className="w-full rounded-lg border border-bloom-border bg-bloom-cream/30 px-4 py-3 text-sm focus:outline-none focus:border-bloom-primary focus:ring-1 focus:ring-bloom-primary transition"
@@ -198,6 +268,9 @@ export default function Checkout() {
 
                   <input
                     type="time"
+                    name="deliveryTime"
+                    value={deliveryTime}
+                    onChange={(e) => setDeliveryTime(e.target.value)}
                     id="deliveryTime"
                     required
                     className="w-full rounded-lg border border-bloom-border bg-bloom-cream/30 px-4 py-3 text-sm focus:outline-none focus:border-bloom-primary focus:ring-1 focus:ring-bloom-primary transition"
@@ -214,7 +287,10 @@ export default function Checkout() {
 
                   <textarea
                     id="instructions"
+                    name="instructions"
                     rows="3"
+                    value={deliveryInfo.instructions}
+                    onChange={handleDeliveryChange}
                     placeholder="Leave at the front door, etc."
                     className="w-full rounded-lg border border-bloom-border bg-bloom-cream/30 px-4 py-3 text-sm focus:outline-none focus:border-bloom-primary focus:ring-1 focus:ring-bloom-primary transition resize-none"
                   ></textarea>
@@ -239,7 +315,7 @@ export default function Checkout() {
                 </div>
               </div>
 
-              <form className="space-y-5">
+              <form className="space-y-5" onSubmit={handleCompletePurchase}>
                 <div>
                   <label
                     htmlFor="cardNumber"
@@ -308,6 +384,7 @@ export default function Checkout() {
             </section>
 
             {/* Order Review */}
+
             <section className="bg-white rounded-2xl border border-bloom-border shadow-sm p-6 md:p-8">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 rounded-full bg-bloom-secondary-soft flex items-center justify-center text-xl">
@@ -349,26 +426,21 @@ export default function Checkout() {
                   <li className="flex justify-between">
                     <span>Delivery Date</span>
                     <span className="font-medium text-bloom-heading">
-                      [Selected Date]
+                      {deliveryDate || "Not selected"}
                     </span>
                   </li>
 
                   <li className="flex justify-between">
                     <span>Delivery Time</span>
                     <span className="font-medium text-bloom-heading">
-                      [Selected Time]
+                      {deliveryTime || "Not selected"}
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <button
-                type="button"
-                className="w-full mt-6 bg-bloom-primary text-white font-medium py-3 rounded-lg hover:bg-bloom-primary-dark transition duration-300"
-              >
-                Confirm Order →
-              </button>
             </section>
+
           </div>
 
           {/* Right Column: Order Summary */}
@@ -455,59 +527,56 @@ export default function Checkout() {
         </div>
 
         {/* Order Confirmation */}
-        <section className="mt-12 bg-white rounded-2xl border border-bloom-border shadow-sm p-8 md:p-10 text-center">
-          <div className="w-16 h-16 mx-auto rounded-full bg-bloom-secondary-soft flex items-center justify-center text-3xl mb-5">
-            🌸
-          </div>
+        {orderCompleted && (
+          <section className="mt-12 bg-white rounded-2xl border border-bloom-border shadow-sm p-8 md:p-10 text-center">
+            <div className="w-16 h-16 mx-auto rounded-full bg-bloom-secondary-soft flex items-center justify-center text-3xl mb-5">
+              🌸
+            </div>
 
-          <h2 className="font-serif text-3xl text-bloom-heading">
-            Thank You for Your Order!
-          </h2>
+            <h2 className="font-serif text-3xl text-bloom-heading">
+              Thank You for Your Order!
+            </h2>
 
-          <p className="max-w-xl mx-auto mt-4 text-bloom-body leading-relaxed">
-            A confirmation email will be sent to you shortly with the details of
-            your purchase and delivery information.
-          </p>
-
-          <div className="mt-7 space-y-3 text-sm text-bloom-body">
-            <p>
-              Email:{" "}
-              <a
-                href="mailto:support@bloom.com"
-                className="text-bloom-primary hover:underline"
-              >
-                support@bloom.com
-              </a>
+            <p className="max-w-xl mx-auto mt-4 text-bloom-body leading-relaxed">
+              A confirmation email will be sent to you shortly with the details of
+              your purchase and delivery information.
             </p>
 
-            <p>
-              Phone:{" "}
-              <a
-                href="tel:+1234567890"
-                className="text-bloom-primary hover:underline"
-              >
-                +1 (234) 567-890
-              </a>
-            </p>
+            <div className="mt-7 space-y-3 text-sm text-bloom-body">
+              <p>
+                Email:{" "}
+                <a
+                  href="mailto:support@bloom.com"
+                  className="text-bloom-primary hover:underline"
+                >
+                  support@bloom.com
+                </a>
+              </p>
 
-            <p>Estimated Delivery Time: 2–3 business days</p>
-          </div>
+              <p>
+                Phone:{" "}
+                <a
+                  href="tel:+1234567890"
+                  className="text-bloom-primary hover:underline"
+                >
+                  +1 (234) 567-890
+                </a>
+              </p>
 
-          <a
-            href="../index.html"
-            className="inline-block mt-8 bg-bloom-primary text-white px-8 py-3 rounded-lg hover:bg-bloom-primary-dark transition duration-300"
-          >
-            Back to Home
-          </a>
-        </section>
+              <p>Estimated Delivery Time: 2–3 business days</p>
+            </div>
+
+            <a
+              href="../index.html"
+              className="inline-block mt-8 bg-bloom-primary text-white px-8 py-3 rounded-lg hover:bg-bloom-primary-dark transition duration-300"
+            >
+              Back to Home
+            </a>
+          </section>
+        )}
       </main>
 
-      <main className="grow max-w-7xl mx-auto w-full px-6 py-12">
-        <h1 className="font-serif text-3xl text-bloom-heading">Page Title</h1>
-      </main>
 
-      {/* Shared Footer (Injected by main.js) */}
-      <div id="footer"></div>
     </div>
   );
 }
