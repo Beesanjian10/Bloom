@@ -5,7 +5,7 @@ import "../css/care-guide.css";
 export default function CareGuide() {
   const [search,setSearch]=useState("");
   function  matchesSearch(text){
-    return text.toLowerCase().include(search.toLowerCase());
+    return text.toLowerCase().includes(search.toLowerCase());
   }
   return (
 <div className="bg-bloom-cream text-bloom-body font-sans antialiased selection:bg-bloom-secondary-soft selection:text-bloom-primary">      {/* Shared Navbar (Injected by main.js) */}
