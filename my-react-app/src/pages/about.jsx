@@ -42,7 +42,7 @@ export default function About({onNavigate}) {
             </p>
           </div>
           <div className="philosophy_image">
-            {/* image for philosophy_image */}
+           <img src="/images/philosophy.jpg" alt="Our Floral philosophy "></img>
           </div>
         </section>
 

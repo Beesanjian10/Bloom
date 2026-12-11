@@ -1,16 +1,8 @@
-import {useState} from "react";
 import "../css/global.css";
 import "../css/cart.css";
 
-export default function Cart({onNavigate}) {
-  const [cart,setCart]=useState(()=> {
-    return JSON.parse(localStorage.getItem("bloom_cart")) || [];
-  });
-
-  function updateCart(newCart) {
-  setCart(newCart);
-  localStorage.setItem("bloom_cart", JSON.stringify(newCart));
-}
+export default function Cart({onNavigate,cart,updateCart}) {
+  
 
 function changeQuantity(id, amount) {
   const newCart = cart.map(function(product) {
