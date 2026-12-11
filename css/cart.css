@@ -13,6 +13,7 @@
 }
 .product_image{
     background-color: #F7D6E0;
+    flex-shrink: 0;
 }
 .product_price{
     color:#8E2C57 ;

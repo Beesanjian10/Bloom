@@ -35,8 +35,9 @@ if (cartItems) {
     cart.forEach(function(product){
         cartItems.innerHTML+=`
          <div class="cart_item flex items-center gap-6 p-6 rounded-xl mb-4">
-                <div class="product_image w-24 h-24 rounded-lg">
-                </div>
+            <img src="${product.image}" alt= alt="${product.name}"
+             class="product_image w-24 h-24 rounded-lg object-cover">
+
                 <div class="flex-1 flex flex-col gap-2">
                     <h3 class="font-serif text-xl">
                         ${product.name}
@@ -55,10 +56,11 @@ if (cartItems) {
                     Remove
                 </button>
             </div>
-       ` ;
-    });
-   }
-}
+       `;
+    }); //end forEach
+    calculateSubtotal();
+   } //end else
+} //end if
 
    function changeQuantity(id,amount){
     const cart=getCart();
@@ -83,4 +85,13 @@ if (cartItems) {
     localStorage.setItem("bloom_cart",JSON.stringify(cart));
     updateCartBadge();
     location.reload();
+   }
+
+   function calculateSubtotal(){
+    const cart=getCart();
+    let subtotal=0;
+    cart.forEach(function(product){
+        subtotal+=product.price * product.quantity;
+    });
+    document.getElementById("cart_subtotal").textContent="$"+subtotal.toFixed(2);
    }
