@@ -3,7 +3,7 @@ const searchInput=document.getElementById("care_search");
 if(searchInput){
     const cards=document.querySelectorAll(".care_card");
     searchInput.addEventListener("input",function() {
-        const searchValue=searchInput.Value.toLowerCase();
+        const searchValue=searchInput.value.toLowerCase();
         cards.forEach(function(card) {
             const text=card.textContent.toLowerCase();
             if(text.includes(searchValue)){
