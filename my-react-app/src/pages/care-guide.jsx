@@ -27,7 +27,7 @@ export default function CareGuide() {
         <div className="text-center mb-12">
           <input type="text" placeholder="Search care tip..." value={search}
           onChange={(e)=>setSearch(e.target.value)}
-          className="w-full max-w-md px-4 border rounded-full"></input>
+          className="search_input w-full max-w-md px-4 py-3 rounded-full"></input>
         </div>
 
         {/* Cut flower care */}

@@ -107,7 +107,7 @@ function calculateSubtotal() {
               </h2>
               <div className="flex justify-between items-center mb-4">
                 <span>Subtotal</span>
-                <span>${calculateSubtotal()}</span>
+                <span className="cart_subtotal">${calculateSubtotal()}</span>
               </div>
               <hr className="my-5"></hr>
               <p className="text-sm mb-6">
