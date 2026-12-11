@@ -15,3 +15,72 @@ if(searchInput){
         });
     });
 }
+
+//Cart Page
+const cartItems = document.getElementById("cart_items");
+if (cartItems) {
+    const cart = getCart();
+    const cartLayout = document.getElementById("cart_layout");
+    const emptyCart = document.getElementById("empty_cart");
+
+    if (cart.length === 0) {
+        cartLayout.classList.add("hidden");
+        emptyCart.classList.remove("hidden");
+    }
+
+   else{
+    cartLayout.classList.remove("hidden");
+    emptyCart.classList.add("hidden");
+    cartItems.innerHTML="";
+    cart.forEach(function(product){
+        cartItems.innerHTML+=`
+         <div class="cart_item flex items-center gap-6 p-6 rounded-xl mb-4">
+                <div class="product_image w-24 h-24 rounded-lg">
+                </div>
+                <div class="flex-1 flex flex-col gap-2">
+                    <h3 class="font-serif text-xl">
+                        ${product.name}
+                    </h3>
+                    <p class="product_price">
+                        $${product.price}
+                    </p>
+                    <div class="quantity_control flex items-center gap-3">
+                        <button type="button" onclick="changeQuantity('${product.id}', -1)" >-</button>
+                        <span>${product.quantity}</span>
+                        <button type="button" onclick="changeQuantity('${product.id}', 1)">+</button>
+                    </div>
+                </div>
+                <button type="button" class="remove_button"
+                onclick="removeProduct('${product.id}')">
+                    Remove
+                </button>
+            </div>
+       ` ;
+    });
+   }
+}
+
+   function changeQuantity(id,amount){
+    const cart=getCart();
+    const product=cart.find(function(item){
+        return String(item.id)===String(id);
+    });
+    if(product){
+        if(product.quantity+amount>=1){
+            product.quantity+=amount;
+            localStorage.setItem("bloom_cart",JSON.stringify(cart));
+            updateCartBadge();
+            location.reload();
+        }
+    }
+   }
+
+   function removeProduct(id){
+    let cart=getCart();
+    cart=cart.filter(function(item){
+        return String(item.id) !==String(id);
+    });
+    localStorage.setItem("bloom_cart",JSON.stringify(cart));
+    updateCartBadge();
+    location.reload();
+   }
