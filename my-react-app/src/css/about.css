@@ -9,9 +9,15 @@
     letter-spacing: 2px;
 }
 .philosophy_image{
-    min-height: 400px;
-    background-color:#F7D6E0 ;
+    height: 400px;
+    background-color: #F7D6E0;
     border-radius: 16px;
+    overflow: hidden;
+}
+.philosophy_image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .value_card{
     background-color: #F7D6E0;
