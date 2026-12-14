@@ -14,10 +14,10 @@ export default function Home({ onNavigate }) {
           <section className="relative w-full overflow-hidden bg-surface pb-space-xl">
             <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin pt-space-lg">
               <div className="relative w-full rounded-2xl overflow-hidden shadow-[0_12px_32px_-6px_rgba(142,44,87,0.08)] bg-surface-container-low min-h-[580px] lg:min-h-[640px] flex items-center">
-                {/* PHOTO 2: Add your hero background image URL inside url('') */}
+            
                 <div
                   className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105"
-                  style={{ backgroundImage: "url('')" }}
+                  style={{ backgroundImage: "url('/images/flowers.avif')" }}
                 ></div>
 
                 {/* Subtle Editorial Scrim / Gradient Overlay */}
@@ -122,7 +122,7 @@ export default function Home({ onNavigate }) {
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
                     {/* PHOTO 3: Fresh Cut Flowers category image */}
                     <img
-                      src=""
+                      src="/images/fresh-flower.jpeg"
                       alt="Fresh Cut Flowers"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -159,7 +159,7 @@ export default function Home({ onNavigate }) {
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
                     {/* PHOTO 4: Potted Plants category image */}
                     <img
-                      src=""
+                      src="/images/potted-flowers.jpg"
                       alt="Potted Plants"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -196,7 +196,7 @@ export default function Home({ onNavigate }) {
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
                     {/* PHOTO 5: Hand-made Bouquets category image */}
                     <img
-                      src=""
+                      src="/images/bouquet.avif"
                       alt="Hand-made Bouquets"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -261,9 +261,9 @@ export default function Home({ onNavigate }) {
                   className="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(142,44,87,0.05)] hover:shadow-[0_12px_32px_-6px_rgba(142,44,87,0.1)] transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-surface-container">
-                    {/* PHOTO 6: The Blush Reverie bouquet image */}
+                    
                     <img
-                      src=""
+                      src="/images/bouquet-02-pink-romantic-medium.jpg"
                       alt="The Blush Reverie"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -332,9 +332,9 @@ export default function Home({ onNavigate }) {
                   className="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(142,44,87,0.05)] hover:shadow-[0_12px_32px_-6px_rgba(142,44,87,0.1)] transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-surface-container">
-                    {/* PHOTO 7: Dawn Ranunculus bouquet image */}
+                    
                     <img
-                      src=""
+                      src="/images/bouquet-14-coral-romantic-large.jpg"
                       alt="Dawn Ranunculus"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -403,9 +403,9 @@ export default function Home({ onNavigate }) {
                   className="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(142,44,87,0.05)] hover:shadow-[0_12px_32px_-6px_rgba(142,44,87,0.1)] transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-surface-container">
-                    {/* PHOTO 8: Midnight Peony bouquet image */}
+                    
                     <img
-                      src=""
+                      src="/images/bouquet-03-burgundy-moody-large.jpg"
                       alt="Midnight Peony"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -474,10 +474,10 @@ export default function Home({ onNavigate }) {
                   className="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(142,44,87,0.05)] hover:shadow-[0_12px_32px_-6px_rgba(142,44,87,0.1)] transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-surface-container">
-                    {/* PHOTO 9: Garden Rose Symphony bouquet image */}
+                    
                     <img
-                      src=""
-                      alt="Garden Rose Symphony"
+                      src="/images/bouquet-29-fuchsia-playful-large.jpg"
+                      alt="Classic Crimson Roses"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3 flex flex-col gap-1.5">

@@ -1,4 +1,28 @@
-export default function Header({ currentPage, onNavigate, cartCount = 0 }) {
+import { useState, useEffect } from "react";
+
+export default function Header({ currentPage, onNavigate, cartCount = 0, user, onLogout }) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY < 80) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   const navLinks = [
     { label: "Shop", page: "shop" },
     { label: "Custom Bouquet", page: "custom-bouquet" },
@@ -8,7 +32,11 @@ export default function Header({ currentPage, onNavigate, cartCount = 0 }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-bloom-cream/90 backdrop-blur-md border-b border-bloom-border transition-all duration-300">
+    <header
+      className={`sticky top-0 z-50 w-full bg-bloom-cream/90 backdrop-blur-md border-b border-bloom-border transition-transform duration-300 ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 min-h-20 py-3 flex flex-wrap items-center justify-between gap-4">
         {/* Brand Logo & Wordmark */}
         <button
@@ -101,16 +129,36 @@ export default function Header({ currentPage, onNavigate, cartCount = 0 }) {
           </button>
 
           {/* Account / Login Button */}
-          <button
-            type="button"
-            onClick={() => onNavigate("auth")}
-            aria-label="My Account"
-            className="w-8 h-8 rounded-full bg-bloom-primary text-white flex items-center justify-center hover:bg-bloom-primary-hover transition-colors shadow-sm cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-            </svg>
-          </button>
+          {user ? (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate("auth")}
+                title={user.displayName || user.email}
+                className="w-8 h-8 rounded-full bg-bloom-primary text-white text-xs font-semibold flex items-center justify-center hover:bg-bloom-primary-hover transition-colors shadow-sm cursor-pointer uppercase"
+              >
+                {(user.displayName || user.email || "U")[0]}
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="text-xs font-medium text-bloom-body hover:text-bloom-primary underline cursor-pointer"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate("auth")}
+              aria-label="My Account"
+              className="w-8 h-8 rounded-full bg-bloom-primary text-white flex items-center justify-center hover:bg-bloom-primary-hover transition-colors shadow-sm cursor-pointer"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
     </header>
